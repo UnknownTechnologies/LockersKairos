@@ -433,12 +433,12 @@
     </div>
     <div class="kpi-card">
       <div class="kpi-title">Base Neta Repartible</div>
-      <div class="kpi-num">$5.00 USD</div>
-      <div class="kpi-sub">Tras pasarela Recurrente e impuestos</div>
+      <div class="kpi-num">$4.75 USD</div>
+      <div class="kpi-sub">Tras impuestos (12%) y Recurrente (4.5% + Q2.00)</div>
     </div>
     <div class="kpi-card highlight">
       <div class="kpi-title">Ingreso Estimado Kairos (6 Meses)</div>
-      <div class="kpi-num" id="kpiKairos6m">$7,500.00 USD</div>
+      <div class="kpi-num" id="kpiKairos6m">$7,125.00 USD</div>
       <div class="kpi-sub">25% sobre <span class="js-lockers">50</span> lockers (120 días L–V)</div>
     </div>
   </div>
@@ -458,10 +458,10 @@
       <h3>Desglose Unitario por Locker / Día</h3>
       <ul>
         <li><strong>Cobro bruto al usuario:</strong> $6.00 USD / día.</li>
-        <li><strong>Deducciones estimadas (~16.5%):</strong> Impuestos en Guatemala (12%) + comisión pasarela Recurrente (~4%–4.5%).</li>
-        <li><strong>Neto repartible por operación:</strong> <strong>$5.00 USD</strong>.</li>
-        <li><strong>Colegio Cristiano Kairos (25%):</strong> <strong>$1.25 USD</strong> / locker / día.</li>
-        <li><strong>Proyecto de Lockers (75%):</strong> <strong>$3.75 USD</strong> / locker / día.</li>
+        <li><strong>Impuestos y pasarela (pago individual):</strong> Impuestos en Guatemala (12%, -$0.72) + comisión Recurrente (4.5%, -$0.27) + tarifa fija antifraude obligatoria de Recurrente (<strong>Q2.00 ≈ -$0.26 USD</strong>).</li>
+        <li><strong>Neto repartible por operación:</strong> <strong>$4.75 USD</strong>.</li>
+        <li><strong>Colegio Cristiano Kairos (25%):</strong> <strong>$1.19 USD</strong> ($1.1875) / locker / día.</li>
+        <li><strong>Proyecto de Lockers (75%):</strong> <strong>$3.56 USD</strong> ($3.5625) / locker / día.</li>
       </ul>
     </div>
   </div>
@@ -470,7 +470,7 @@
 
   <h2>3. Proyección Financiera a 6 Meses (<span class="js-lockers">50</span> Lockers en Racks)</h2>
   <p>
-    La proyección contempla operación de <strong>lunes a viernes (5 días/semana)</strong> con base de 4 semanas por mes (<strong>20 días/mes</strong>, equivalentes a <strong>24 semanas / 120 días hábiles en 6 meses</strong>), calculada sobre el neto operativo de <strong>$5.00 USD por locker/día</strong> para los <strong><span class="js-lockers">50</span> lockers</strong>:
+    La proyección contempla operación de <strong>lunes a viernes (5 días/semana)</strong> con base de 4 semanas por mes (<strong>20 días/mes</strong>, equivalentes a <strong>24 semanas / 120 días hábiles en 6 meses</strong>), calculada sobre el neto realista de <strong>$4.75 USD por locker/día</strong> (asumiendo pago individual por cada locker, incluyendo los Q2.00 por transacción de Recurrente) para los <strong><span class="js-lockers">50</span> lockers</strong>:
   </p>
 
   <div class="table-wrap">
@@ -479,7 +479,7 @@
       <tr>
         <th>Período</th>
         <th class="num">Volumen (Locker-Días)</th>
-        <th class="num">Neto Total ($5/locker)</th>
+        <th class="num">Neto Total ($4.75/locker)</th>
         <th class="num">Colegio Kairos (25%)</th>
         <th class="num">Proyecto Lockers (75%)</th>
       </tr>
@@ -488,30 +488,30 @@
       <tr>
         <td><strong>Por Día</strong> (<span class="js-lockers">50</span> lockers)</td>
         <td class="num" id="volDia">50</td>
-        <td class="num" id="netoDia">$250.00 USD</td>
-        <td class="num"><strong id="kairosDia">$62.50 USD</strong></td>
-        <td class="num" id="lockersDia">$187.50 USD</td>
+        <td class="num" id="netoDia">$237.50 USD</td>
+        <td class="num"><strong id="kairosDia">$59.38 USD</strong></td>
+        <td class="num" id="lockersDia">$178.13 USD</td>
       </tr>
       <tr>
         <td><strong>Por Semana</strong> (Lunes a Viernes, 5 días)</td>
         <td class="num" id="volSem">250</td>
-        <td class="num" id="netoSem">$1,250.00 USD</td>
-        <td class="num"><strong id="kairosSem">$312.50 USD</strong></td>
-        <td class="num" id="lockersSem">$937.50 USD</td>
+        <td class="num" id="netoSem">$1,187.50 USD</td>
+        <td class="num"><strong id="kairosSem">$296.88 USD</strong></td>
+        <td class="num" id="lockersSem">$890.63 USD</td>
       </tr>
       <tr>
         <td><strong>Por Mes</strong> (4 semanas / 20 días L–V)</td>
         <td class="num" id="volMes">1,000</td>
-        <td class="num" id="netoMes">$5,000.00 USD</td>
-        <td class="num"><strong id="kairosMes">$1,250.00 USD</strong></td>
-        <td class="num" id="lockersMes">$3,750.00 USD</td>
+        <td class="num" id="netoMes">$4,750.00 USD</td>
+        <td class="num"><strong id="kairosMes">$1,187.50 USD</strong></td>
+        <td class="num" id="lockersMes">$3,562.50 USD</td>
       </tr>
       <tr class="total-row">
         <td>Total Proyectado a 6 Meses (120 días L–V)</td>
         <td class="num" id="vol6m">6,000</td>
-        <td class="num" id="neto6m">$30,000.00 USD</td>
-        <td class="num" id="kairos6m">$7,500.00 USD</td>
-        <td class="num" id="lockers6m">$22,500.00 USD</td>
+        <td class="num" id="neto6m">$28,500.00 USD</td>
+        <td class="num" id="kairos6m">$7,125.00 USD</td>
+        <td class="num" id="lockers6m">$21,375.00 USD</td>
       </tr>
     </tbody>
   </table>
@@ -535,27 +535,30 @@
       <tr>
         <td>Conservador (40% de capacidad)</td>
         <td class="num" id="esc40Lockers">20</td>
-        <td class="num" id="esc40Neto">$12,000.00 USD</td>
-        <td class="num"><strong id="esc40Kairos">$3,000.00 USD</strong></td>
-        <td class="num" id="esc40Mes">$500.00 USD / mes</td>
+        <td class="num" id="esc40Neto">$11,400.00 USD</td>
+        <td class="num"><strong id="esc40Kairos">$2,850.00 USD</strong></td>
+        <td class="num" id="esc40Mes">$475.00 USD / mes</td>
       </tr>
       <tr>
         <td>Esperado (80% de capacidad)</td>
         <td class="num" id="esc80Lockers">40</td>
-        <td class="num" id="esc80Neto">$24,000.00 USD</td>
-        <td class="num"><strong id="esc80Kairos">$6,000.00 USD</strong></td>
-        <td class="num" id="esc80Mes">$1,000.00 USD / mes</td>
+        <td class="num" id="esc80Neto">$22,800.00 USD</td>
+        <td class="num"><strong id="esc80Kairos">$5,700.00 USD</strong></td>
+        <td class="num" id="esc80Mes">$950.00 USD / mes</td>
       </tr>
       <tr>
         <td>Capacidad Total (100% — <span class="js-lockers">50</span> lockers)</td>
         <td class="num" id="esc100Lockers">50</td>
-        <td class="num" id="esc100Neto">$30,000.00 USD</td>
-        <td class="num"><strong id="esc100Kairos">$7,500.00 USD</strong></td>
-        <td class="num" id="esc100Mes">$1,250.00 USD / mes</td>
+        <td class="num" id="esc100Neto">$28,500.00 USD</td>
+        <td class="num"><strong id="esc100Kairos">$7,125.00 USD</strong></td>
+        <td class="num" id="esc100Mes">$1,187.50 USD / mes</td>
       </tr>
     </tbody>
   </table>
   </div>
+  <p style="font-size: 8.4pt; color: #475569; margin-top: 2px;">
+    <em>Nota: Si un grupo reserva varios lockers en un solo pago consolidado, los Q2.00 de Recurrente se cobran una única vez por transacción, acercando el neto a $5.00 USD por locker. Si se activa facturación FEL automática en Recurrente, aplica Q0.25 adicionales (~$0.03 USD) por pago.</em>
+  </p>
 
   <h2>4. Requerimientos de Infraestructura y Conectividad</h2>
   <p>
@@ -598,7 +601,7 @@
 
   <script>
     (function () {
-      const NETO_POR_LOCKER_DIA = 5.0;
+      const NETO_POR_LOCKER_DIA = 4.75;
       const PCT_KAIROS = 0.25;
       const PCT_LOCKERS = 0.75;
       const DIAS_SEMANA = 5;
