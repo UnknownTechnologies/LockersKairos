@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Propuesta B2B — Colegio Cristiano Kairos</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 12mm 15mm 12mm 15mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      font-size: 9.2pt;
+      line-height: 1.38;
+      background: #ffffff;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    @media print {
+      body {
+        max-width: none;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 22px 26px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .header-tag {
+      display: inline-block;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: 18pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .header p {
+      font-size: 10pt;
+      color: #cbd5e1;
+      margin-bottom: 0;
+    }
+    .control-bar {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .control-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .control-label {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.5pt;
+    }
+    .control-slider {
+      width: 170px;
+      accent-color: #1e3a8a;
+      cursor: pointer;
+    }
+    .preset-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .preset-btn {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 8.5pt;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover {
+      border-color: #1e3a8a;
+      color: #1e3a8a;
+    }
+    .preset-btn.active {
+      background: #1e3a8a;
+      border-color: #1e3a8a;
+      color: #ffffff;
+    }
+    .print-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .print-btn:hover {
+      background: #1e293b;
+    }
+    .meta-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .meta-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 9px 12px;
+    }
+    .meta-label {
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .meta-value {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-left: 4px solid #1e3a8a;
+      padding-left: 10px;
+      margin: 11px 0 6px 0;
+    }
+    p {
+      margin-bottom: 8px;
+      color: #334155;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 12px 0 16px 0;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+    .kpi-card.highlight {
+      background: #eff6ff;
+      border-color: #3b82f6;
+    }
+    .kpi-title {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #475569;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .kpi-num {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .kpi-sub {
+      font-size: 8pt;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px 0;
+      font-size: 8.8pt;
+    }
+    th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 6px 8px;
+      font-weight: 600;
+    }
+    th.num, td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    td {
+      padding: 4.5px 7px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #1e293b;
+    }
+    td:first-child {
+      white-space: nowrap;
+    }
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+    tr.total-row td {
+      background: #eff6ff;
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 2px solid #1e3a8a;
+      border-bottom: 2px solid #1e3a8a;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 8px 0 10px 0;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .box h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    ul {
+      padding-left: 16px;
+      color: #334155;
+    }
+    li {
+      margin-bottom: 4px;
+    }
+    .callout {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 7px 11px;
+      margin: 6px 0 8px 0;
+      font-size: 8.5pt;
+      color: #78350f;
+      break-inside: avoid;
+    }
+    .callout strong {
+      color: #92400e;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+    .footer-sign {
+      margin-top: 12px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-tag">Propuesta de Alianza Estratégica B2B</div>
+    <h1>Sistema de Lockers Inteligentes para Mochilas</h1>
+    <p>Propuesta comercial y proyección financiera a 6 meses — Dirigida a los Directivos de Colegio Cristiano Kairos</p>
+  </div>
+
+  <div class="control-bar no-print">
+    <div class="control-left">
+      <label class="control-label" for="lockerSlider">
+        Cantidad de Lockers: <span id="sliderValue">50</span>
+      </label>
+      <input
+        id="lockerSlider"
+        class="control-slider"
+        type="range"
+        min="25"
+        max="50"
+        step="5"
+        value="50"
+      />
+      <div class="preset-group" id="presetButtons">
+        <button type="button" class="preset-btn" data-val="25">25</button>
+        <button type="button" class="preset-btn" data-val="30">30</button>
+        <button type="button" class="preset-btn" data-val="35">35</button>
+        <button type="button" class="preset-btn" data-val="40">40</button>
+        <button type="button" class="preset-btn" data-val="45">45</button>
+        <button type="button" class="preset-btn active" data-val="50">50</button>
+      </div>
+    </div>
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-card">
+      <div class="meta-label">Institución Socia</div>
+      <div class="meta-value">Colegio Cristiano Kairos</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Capacidad Propuesta</div>
+      <div class="meta-value"><span class="js-lockers">50</span> Lockers en Racks</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Esquema de Reparto</div>
+      <div class="meta-value">75% Lockers / 25% Kairos</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Horizonte Proyectado</div>
+      <div class="meta-value">6 Meses (Lunes a Viernes)</div>
+    </div>
+  </div>
+
+  <h2>1. Resumen Ejecutivo</h2>
+  <p>
+    Presentamos a los directivos del <strong>Colegio Cristiano Kairos</strong> una propuesta de alianza estratégica <strong>B2B</strong> (ganar-ganar) para instalar un módulo de <strong><span class="js-lockers">50</span> lockers inteligentes posicionados en racks</strong> dentro de sus instalaciones, sin costo de inversión en hardware ni mantenimiento para el establecimiento.
+  </p>
+  <p>
+    La solución está diseñada específicamente para resolver el resguardo seguro de las <strong>mochilas</strong> de los grupos de voluntarios extranjeros que visitan semanalmente la asociación en el mismo edificio, permitiéndoles salir a trabajar en obras comunitarias llevando únicamente lo esencial (celular y agua).
+  </p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title">Tarifa al Usuario</div>
+      <div class="kpi-num">$6.00 USD</div>
+      <div class="kpi-sub">Por locker / día completo (L–V)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title">Base Neta Repartible</div>
+      <div class="kpi-num">$5.00 USD</div>
+      <div class="kpi-sub">Tras pasarela Recurrente e impuestos</div>
+    </div>
+    <div class="kpi-card highlight">
+      <div class="kpi-title">Ingreso Estimado Kairos (6 Meses)</div>
+      <div class="kpi-num" id="kpiKairos6m">$7,500.00 USD</div>
+      <div class="kpi-sub">25% sobre <span class="js-lockers">50</span> lockers (120 días L–V)</div>
+    </div>
+  </div>
+
+  <h2>2. Especificación del Servicio y Reparto 75% / 25%</h2>
+  <div class="two-col">
+    <div class="box">
+      <h3>Equipamiento y Operación</h3>
+      <ul>
+        <li><strong>Capacidad:</strong> <span class="js-lockers">50</span> lockers compactos posicionados en racks metálicos de alta resistencia.</li>
+        <li><strong>Dimensiones por casillero:</strong> 30 × 30 cm de frente × 50 cm de fondo (~45 L), ideal para mochilas.</li>
+        <li><strong>Acceso 100% automatizado:</strong> Reserva y apertura mediante código QR o clave única en terminal táctil o sitio web.</li>
+        <li><strong>Pagos en línea:</strong> Integración con <strong>Recurrente</strong> directamente en la terminal o página web.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Desglose Unitario por Locker / Día</h3>
+      <ul>
+        <li><strong>Cobro bruto al usuario:</strong> $6.00 USD / día.</li>
+        <li><strong>Deducciones estimadas (~16.5%):</strong> Impuestos en Guatemala (12%) + comisión pasarela Recurrente (~4%–4.5%).</li>
+        <li><strong>Neto repartible por operación:</strong> <strong>$5.00 USD</strong>.</li>
+        <li><strong>Colegio Cristiano Kairos (25%):</strong> <strong>$1.25 USD</strong> / locker / día.</li>
+        <li><strong>Proyecto de Lockers (75%):</strong> <strong>$3.75 USD</strong> / locker / día.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>3. Proyección Financiera a 6 Meses (<span class="js-lockers">50</span> Lockers en Racks)</h2>
+  <p>
+    La proyección contempla operación de <strong>lunes a viernes (5 días/semana)</strong> con base de 4 semanas por mes (<strong>20 días/mes</strong>, equivalentes a <strong>24 semanas / 120 días hábiles en 6 meses</strong>), calculada sobre el neto operativo de <strong>$5.00 USD por locker/día</strong> para los <strong><span class="js-lockers">50</span> lockers</strong>:
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Período</th>
+        <th class="num">Volumen (Locker-Días)</th>
+        <th class="num">Neto Total ($5/locker)</th>
+        <th class="num">Colegio Kairos (25%)</th>
+        <th class="num">Proyecto Lockers (75%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Por Día</strong> (<span class="js-lockers">50</span> lockers)</td>
+        <td class="num" id="volDia">50</td>
+        <td class="num" id="netoDia">$250.00 USD</td>
+        <td class="num"><strong id="kairosDia">$62.50 USD</strong></td>
+        <td class="num" id="lockersDia">$187.50 USD</td>
+      </tr>
+      <tr>
+        <td><strong>Por Semana</strong> (Lunes a Viernes, 5 días)</td>
+        <td class="num" id="volSem">250</td>
+        <td class="num" id="netoSem">$1,250.00 USD</td>
+        <td class="num"><strong id="kairosSem">$312.50 USD</strong></td>
+        <td class="num" id="lockersSem">$937.50 USD</td>
+      </tr>
+      <tr>
+        <td><strong>Por Mes</strong> (4 semanas / 20 días L–V)</td>
+        <td class="num" id="volMes">1,000</td>
+        <td class="num" id="netoMes">$5,000.00 USD</td>
+        <td class="num"><strong id="kairosMes">$1,250.00 USD</strong></td>
+        <td class="num" id="lockersMes">$3,750.00 USD</td>
+      </tr>
+      <tr class="total-row">
+        <td>Total Proyectado a 6 Meses (120 días L–V)</td>
+        <td class="num" id="vol6m">6,000</td>
+        <td class="num" id="neto6m">$30,000.00 USD</td>
+        <td class="num" id="kairos6m">$7,500.00 USD</td>
+        <td class="num" id="lockers6m">$22,500.00 USD</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="font-size: 9pt; color: #475569; margin-bottom: 6px;">
+    <strong>Referencia por nivel de ocupación a 6 meses (120 días hábiles):</strong>
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Escenario de Ocupación</th>
+        <th class="num">Lockers / Día</th>
+        <th class="num">Neto 6 Meses</th>
+        <th class="num">Colegio Kairos (25%)</th>
+        <th class="num">Promedio Mensual Kairos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Conservador (40% de capacidad)</td>
+        <td class="num" id="esc40Lockers">20</td>
+        <td class="num" id="esc40Neto">$12,000.00 USD</td>
+        <td class="num"><strong id="esc40Kairos">$3,000.00 USD</strong></td>
+        <td class="num" id="esc40Mes">$500.00 USD / mes</td>
+      </tr>
+      <tr>
+        <td>Esperado (80% de capacidad)</td>
+        <td class="num" id="esc80Lockers">40</td>
+        <td class="num" id="esc80Neto">$24,000.00 USD</td>
+        <td class="num"><strong id="esc80Kairos">$6,000.00 USD</strong></td>
+        <td class="num" id="esc80Mes">$1,000.00 USD / mes</td>
+      </tr>
+      <tr>
+        <td>Capacidad Total (100% — <span class="js-lockers">50</span> lockers)</td>
+        <td class="num" id="esc100Lockers">50</td>
+        <td class="num" id="esc100Neto">$30,000.00 USD</td>
+        <td class="num"><strong id="esc100Kairos">$7,500.00 USD</strong></td>
+        <td class="num" id="esc100Mes">$1,250.00 USD / mes</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Requerimientos de Infraestructura y Conectividad</h2>
+  <p>
+    Como parte de la alianza sin renta fija, nuestra <strong>propuesta inicial</strong> contempla utilizar la infraestructura básica del establecimiento para operar los racks de lockers:
+  </p>
+  <div class="two-col">
+    <div class="box">
+      <h3>Aporte del Establecimiento (Propuesta Inicial)</h3>
+      <ul>
+        <li><strong>Espacio físico:</strong> Área designada dentro del edificio para ubicar los racks de <span class="js-lockers">50</span> lockers.</li>
+        <li><strong>Energía eléctrica (luz):</strong> Toma eléctrica estándar del establecimiento para la terminal táctil y cerraduras.</li>
+        <li><strong>Internet del establecimiento:</strong> Acceso a la red Wi-Fi / cableada para sincronización de reservas y pagos con Recurrente.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Aporte del Proyecto de Lockers</h3>
+      <ul>
+        <li><strong>Inversión total en hardware:</strong> Fabricación e instalación completa de los <span class="js-lockers">50</span> lockers en racks.</li>
+        <li><strong>Software y pagos:</strong> Plataforma web, terminal presencial e integración con Recurrente.</li>
+        <li><strong>Operación y soporte:</strong> Mantenimiento preventivo y soporte técnico remoto continuo.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Nota Técnica de Continuidad (Conectividad Móvil):</strong> Aunque la propuesta inicial contempla utilizar la luz y el internet del establecimiento, se evalúa implementar un <strong>chip de telefonía celular (datos móviles)</strong> directamente en la terminal de los lockers como alternativa o respaldo al Wi-Fi del colegio. Esto permitiría prevenir cualquier corte de funcionalidad ante eventuales interrupciones del internet en el establecimiento, manteniendo únicamente el uso de la energía eléctrica local.
+  </div>
+
+  <h2>5. Próximos Pasos para la Toma de Decisión</h2>
+  <ul>
+    <li><strong>1. Aprobación directiva:</strong> Confirmación de participación del Colegio Cristiano Kairos bajo el esquema B2B 75% / 25%.</li>
+    <li><strong>2. Visita técnica:</strong> Definición del espacio para los racks de <span class="js-lockers">50</span> lockers, punto eléctrico y prueba de conectividad (Wi-Fi vs. chip de telefonía).</li>
+    <li><strong>3. Acuerdo e instalación:</strong> Firma del convenio de alianza y despliegue del sistema previo al siguiente ciclo de grupos.</li>
+  </ul>
+
+  <div class="footer-sign">
+    <span><strong>Proyecto de Lockers</strong> — Propuesta Comercial B2B</span>
+    <span>Preparado para Directivos de Colegio Cristiano Kairos | Diciembre 2026</span>
+  </div>
+
+  <script>
+    (function () {
+      const NETO_POR_LOCKER_DIA = 5.0;
+      const PCT_KAIROS = 0.25;
+      const PCT_LOCKERS = 0.75;
+      const DIAS_SEMANA = 5;
+      const DIAS_MES = 20;
+      const DIAS_6M = 120;
+
+      const slider = document.getElementById("lockerSlider");
+      const sliderValue = document.getElementById("sliderValue");
+      const presetBtns = document.querySelectorAll("#presetButtons .preset-btn");
+
+      function fmtInt(n) {
+        return n.toLocaleString("en-US");
+      }
+
+      function fmtUsd(n) {
+        return "$" + n.toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        }) + " USD";
+      }
+
+      function updateProjection(lockers) {
+        const count = Math.min(50, Math.max(25, Number(lockers) || 50));
+
+        slider.value = count;
+        sliderValue.textContent = count;
+
+        presetBtns.forEach((btn) => {
+          btn.classList.toggle("active", Number(btn.dataset.val) === count);
+        });
+
+        document.querySelectorAll(".js-lockers").forEach((el) => {
+          el.textContent = count;
+        });
+
+        // Proyección principal (100% de la capacidad seleccionada)
+        const periods = [
+          { suffix: "Dia", days: 1 },
+          { suffix: "Sem", days: DIAS_SEMANA },
+          { suffix: "Mes", days: DIAS_MES },
+          { suffix: "6m", days: DIAS_6M }
+        ];
+
+        periods.forEach(({ suffix, days }) => {
+          const vol = count * days;
+          const neto = vol * NETO_POR_LOCKER_DIA;
+          const kairos = neto * PCT_KAIROS;
+          const proj = neto * PCT_LOCKERS;
+
+          document.getElementById("vol" + suffix).textContent = fmtInt(vol);
+          document.getElementById("neto" + suffix).textContent = fmtUsd(neto);
+          document.getElementById("kairos" + suffix).textContent = fmtUsd(kairos);
+          document.getElementById("lockers" + suffix).textContent = fmtUsd(proj);
+        });
+
+        document.getElementById("kpiKairos6m").textContent = fmtUsd(count * DIAS_6M * NETO_POR_LOCKER_DIA * PCT_KAIROS);
+
+        // Escenarios de ocupación (40%, 80%, 100%)
+        [40, 80, 100].forEach((pct) => {
+          const occLockers = Math.round(count * (pct / 100));
+          const neto6m = occLockers * DIAS_6M * NETO_POR_LOCKER_DIA;
+          const kairos6m = neto6m * PCT_KAIROS;
+          const kairosMes = kairos6m / 6;
+
+          document.getElementById("esc" + pct + "Lockers").textContent = fmtInt(occLockers);
+          document.getElementById("esc" + pct + "Neto").textContent = fmtUsd(neto6m);
+          document.getElementById("esc" + pct + "Kairos").textContent = fmtUsd(kairos6m);
+          document.getElementById("esc" + pct + "Mes").textContent = fmtUsd(kairosMes) + " / mes";
+        });
+      }
+
+      slider.addEventListener("input", (e) => updateProjection(e.target.value));
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => updateProjection(btn.dataset.val));
+      });
+
+      updateProjection(50);
+    })();
+  </script>
+
+</body>
+</html>
