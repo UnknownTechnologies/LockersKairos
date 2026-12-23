@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Propuesta B2B — Colegio Cristiano Kairos</title>
   <style>
     @page {
@@ -16,8 +17,8 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: #1e293b;
-      font-size: 9.2pt;
-      line-height: 1.38;
+      font-size: 14.5px;
+      line-height: 1.48;
       background: #ffffff;
       max-width: 920px;
       margin: 0 auto;
@@ -25,11 +26,16 @@
     }
     @media print {
       body {
+        font-size: 9.2pt;
+        line-height: 1.38;
         max-width: none;
         padding: 0;
       }
       .no-print {
         display: none !important;
+      }
+      .table-wrap {
+        overflow: visible !important;
       }
     }
     .header {
@@ -275,6 +281,78 @@
     .page-break {
       page-break-before: always;
     }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 6px 0 10px 0;
+    }
+    .table-wrap table {
+      margin: 0;
+    }
+    @media screen and (max-width: 720px) {
+      body {
+        padding: 12px;
+        font-size: 14px;
+      }
+      .header {
+        padding: 18px 16px;
+      }
+      .header h1 {
+        font-size: 1.38rem;
+      }
+      .header p {
+        font-size: 0.92rem;
+      }
+      .control-bar {
+        padding: 12px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .control-left {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .control-slider {
+        width: 100%;
+      }
+      .preset-group {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 6px;
+      }
+      .preset-btn {
+        padding: 8px 4px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+      .print-btn {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 0.9rem;
+      }
+      .meta-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      td:first-child {
+        white-space: normal;
+        min-width: 135px;
+      }
+      .footer-sign {
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
     .footer-sign {
       margin-top: 12px;
       padding-top: 8px;
@@ -395,6 +473,7 @@
     La proyección contempla operación de <strong>lunes a viernes (5 días/semana)</strong> con base de 4 semanas por mes (<strong>20 días/mes</strong>, equivalentes a <strong>24 semanas / 120 días hábiles en 6 meses</strong>), calculada sobre el neto operativo de <strong>$5.00 USD por locker/día</strong> para los <strong><span class="js-lockers">50</span> lockers</strong>:
   </p>
 
+  <div class="table-wrap">
   <table>
     <thead>
       <tr>
@@ -436,10 +515,12 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <p style="font-size: 9pt; color: #475569; margin-bottom: 6px;">
     <strong>Referencia por nivel de ocupación a 6 meses (120 días hábiles):</strong>
   </p>
+  <div class="table-wrap">
   <table>
     <thead>
       <tr>
@@ -474,6 +555,7 @@
       </tr>
     </tbody>
   </table>
+  </div>
 
   <h2>4. Requerimientos de Infraestructura y Conectividad</h2>
   <p>
